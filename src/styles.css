@@ -1,0 +1,533 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #14231d;
+  background: #f7f8f5;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+select {
+  font: inherit;
+}
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+.app {
+  max-width: 1180px;
+  margin: auto;
+  padding: 28px 32px 48px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 76px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-button {
+  padding: 0;
+  text-align: left;
+  background: none;
+}
+
+.brand-mark {
+  padding: 9px 13px;
+  border-radius: 12px;
+  background: #d6f36b;
+  color: #14231d;
+  font: 700 22px "Space Grotesk";
+}
+
+.brand strong {
+  display: block;
+  font: 700 20px "Space Grotesk";
+}
+.brand small {
+  color: #819087;
+}
+
+.hero {
+  max-width: 760px;
+  margin-bottom: 76px;
+}
+.eyebrow {
+  margin: 0 0 16px;
+  color: #809287;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+.hero h1,
+.question h1,
+.result h1 {
+  margin: 0;
+  font: 700 clamp(38px, 6vw, 72px)/1.02 "Space Grotesk";
+  letter-spacing: -0.05em;
+}
+.hero h1 em {
+  color: #809f36;
+  font-style: normal;
+}
+.lead {
+  max-width: 580px;
+  color: #718078;
+  font-size: 18px;
+}
+
+.stats {
+  display: flex;
+  gap: 42px;
+  margin-top: 40px;
+}
+.stats div {
+  display: grid;
+}
+.stats b {
+  font: 700 28px "Space Grotesk";
+}
+.stats span {
+  color: #85928c;
+  font-size: 13px;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 24px;
+}
+.section-head h2 {
+  margin: 0;
+  font: 700 30px "Space Grotesk";
+}
+.mixed {
+  display: flex;
+  gap: 10px;
+}
+select {
+  padding: 12px;
+  border: 1px solid #dfe5df;
+  border-radius: 10px;
+  background: white;
+  color: #53645b;
+}
+
+.primary,
+.secondary,
+.outline {
+  padding: 13px 18px;
+  border-radius: 10px;
+  font-weight: 700;
+  transition: 0.2s;
+}
+.primary {
+  background: #14231d;
+  color: white;
+}
+.primary:hover {
+  background: #30483d;
+}
+.primary:disabled,
+.secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.secondary {
+  background: #d6f36b;
+  color: #14231d;
+}
+.outline {
+  border: 1px solid #ccd7ce;
+  background: transparent;
+  color: #385147;
+}
+.outline:hover {
+  background: #eef3ec;
+}
+.link {
+  padding: 8px;
+  background: none;
+  color: #718078;
+}
+
+.lecture-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.lecture-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+  padding: 24px;
+  border: 1px solid #e5eae5;
+  border-radius: 18px;
+  background: white;
+}
+.card-top,
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.number {
+  color: #9aaa9f;
+  font: 700 16px "Space Grotesk";
+}
+.pill {
+  padding: 5px 10px;
+  border-radius: 99px;
+  background: #f0f4ed;
+  color: #718078;
+  font-size: 12px;
+}
+.lecture-card h3 {
+  max-width: 360px;
+  margin: 32px 0 8px;
+  font: 600 23px/1.15 "Space Grotesk";
+}
+.lecture-card p {
+  margin: 0;
+  color: #7a8980;
+}
+.lecture-rate {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+  color: #789245;
+  font-size: 13px;
+}
+.lecture-rate span {
+  color: #a1ada4;
+}
+.card-bottom {
+  margin-top: auto;
+  padding-top: 22px;
+  color: #97a39b;
+  font-size: 13px;
+}
+.card-bottom .outline {
+  padding: 9px 12px;
+}
+
+.review-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 22px;
+  padding: 24px;
+  border-radius: 18px;
+  background: #eaf1dc;
+}
+.review-panel h2 {
+  margin: 0;
+  font: 700 24px "Space Grotesk";
+}
+.review-panel p {
+  margin: 5px 0 0;
+  color: #6d7f6d;
+}
+footer {
+  margin-top: 42px;
+  color: #9aa69f;
+  font-size: 12px;
+  text-align: center;
+}
+
+.quiz {
+  max-width: 760px;
+  margin: auto;
+}
+.quiz-meta {
+  display: flex;
+  justify-content: space-between;
+  color: #809087;
+}
+.quiz-meta b {
+  color: #14231d;
+}
+.quiz-meta i {
+  color: #aab5ad;
+  font-style: normal;
+  font-weight: 400;
+}
+.progress {
+  height: 5px;
+  margin: 14px 0 74px;
+  border-radius: 5px;
+  background: #e6ebe4;
+}
+.progress span {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: #b7d950;
+  transition: 0.3s;
+}
+.question h1 {
+  font-size: clamp(30px, 5vw, 52px);
+  letter-spacing: -0.04em;
+}
+.hint {
+  padding: 18px 0;
+  background: none;
+  color: #819f36;
+  font-weight: 700;
+}
+.hint-box {
+  margin: 4px 0 20px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: #f0f6da;
+  color: #5d7132;
+}
+.options {
+  display: grid;
+  gap: 10px;
+  margin: 32px 0;
+}
+.option {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 17px;
+  border: 1px solid #e1e8e1;
+  border-radius: 12px;
+  background: white;
+  color: #31463b;
+  font-size: 16px;
+  text-align: left;
+}
+.option span {
+  display: grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  border: 1px solid #cbd6cc;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.option b {
+  margin-left: auto;
+  color: #6b9633;
+}
+.option.chosen {
+  border-color: #9cbd42;
+  background: #f8fce9;
+}
+.option.correct {
+  border-color: #91bc42;
+  background: #eff8d7;
+}
+.option.wrong {
+  border-color: #d9877a;
+  background: #fff1ef;
+}
+.explanation {
+  margin: 20px 0;
+  padding: 16px 18px;
+  border-radius: 12px;
+}
+.explanation.good {
+  background: #eff8d7;
+  color: #46631f;
+}
+.explanation.bad {
+  background: #fff1ef;
+  color: #8f4339;
+}
+.explanation p {
+  margin: 4px 0 0;
+  color: #526058;
+}
+.wide {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.result {
+  max-width: 620px;
+  margin: 70px auto;
+  text-align: center;
+}
+.result-icon {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 30px;
+  border-radius: 50%;
+  background: #d6f36b;
+  font: 700 38px "Space Grotesk";
+}
+.result h1 {
+  font-size: 56px;
+}
+.result .lead {
+  margin: 14px auto;
+}
+.score {
+  display: grid;
+  gap: 6px;
+  margin: 32px 0;
+  padding: 28px;
+  border: 1px solid #e4eae3;
+  border-radius: 18px;
+  background: white;
+}
+.score b {
+  color: #769536;
+  font: 700 56px "Space Grotesk";
+}
+.score span {
+  color: #718078;
+}
+.score strong {
+  color: #14231d;
+}
+.result-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.content-page {
+  max-width: 900px;
+  margin: 20px auto;
+}
+.content-page h1 {
+  margin: 0;
+  font: 700 clamp(38px, 6vw, 64px)/1.05 "Space Grotesk";
+  letter-spacing: -0.05em;
+}
+.wrong-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 36px;
+}
+.wrong-item {
+  padding: 22px;
+  border: 1px solid #e5eae5;
+  border-radius: 16px;
+  background: white;
+}
+.wrong-item h3 {
+  margin: 14px 0 6px;
+  font: 600 21px "Space Grotesk";
+}
+.wrong-item p {
+  margin: 0 0 16px;
+  color: #8a968e;
+}
+.empty-state {
+  margin-top: 32px;
+  padding: 36px;
+  border: 1px dashed #cbd8cc;
+  border-radius: 16px;
+  background: white;
+  color: #718078;
+  text-align: center;
+}
+
+.notes-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: 45px;
+}
+.notes-content {
+  padding: 30px 36px;
+  border: 1px solid #e5eae5;
+  border-radius: 18px;
+  background: white;
+}
+.notes-content section {
+  margin-bottom: 22px;
+  padding: 4px 0 22px;
+  border-bottom: 1px solid #edf0ec;
+}
+.notes-content section:last-child {
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+.notes-content h2 {
+  margin: 0 0 12px;
+  font: 700 25px "Space Grotesk";
+}
+.notes-content p,
+.notes-content li {
+  color: #526158;
+  line-height: 1.75;
+}
+.notes-content li {
+  margin: 6px 0;
+}
+
+@media (max-width: 700px) {
+  .app {
+    padding: 20px 18px 36px;
+  }
+  header {
+    margin-bottom: 52px;
+  }
+  .section-head {
+    display: block;
+  }
+  .mixed {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 20px;
+  }
+  .mixed select,
+  .mixed button {
+    width: 100%;
+  }
+  .lecture-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    margin-bottom: 54px;
+  }
+  .stats {
+    gap: 22px;
+  }
+  .stats b {
+    font-size: 23px;
+  }
+  .progress {
+    margin-bottom: 52px;
+  }
+  .result h1 {
+    font-size: 42px;
+  }
+  .review-panel,
+  .notes-head {
+    display: block;
+  }
+  .review-panel .outline,
+  .notes-head .primary {
+    margin-top: 18px;
+  }
+  .notes-content {
+    padding: 22px 18px;
+  }
+}
