@@ -242,6 +242,9 @@ function Home({ stats, onLecture, onMixed, onNotes, onQuestionBank, onWrong }) {
             <option value={10}>10 вопросов</option>
             <option value={20}>20 вопросов</option>
             <option value={30}>30 вопросов</option>
+            <option value={40}>40 вопросов</option>
+            <option value={50}>50 вопросов</option>
+            <option value={100}>100 вопросов</option>
             <option value={all.length}>Все вопросы</option>
           </select>
           <button
