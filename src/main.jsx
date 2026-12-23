@@ -30,6 +30,12 @@ const shuffleOptions = (question) => ({
   ...question,
   options: shuffle(question.options),
 });
+
+function answersMatch(selected, correct) {
+  if (selected.length !== correct.length) return false;
+  const selectedIds = new Set(selected);
+  return correct.every((id) => selectedIds.has(id));
+}
 const allQuestions = () =>
   lectures.flatMap((lecture) =>
     lecture.questions.map((question) => ({
@@ -99,7 +105,7 @@ function App() {
       ),
       index: 0,
       answers: [],
-      selected: null,
+      selected: [],
       answered: false,
       hint: false,
     });
@@ -118,6 +124,10 @@ function App() {
   const openNotes = (lecture) => {
     setSelectedLecture(lecture);
     setScreen("notes");
+  };
+  const openQuestionBank = (lecture) => {
+    setSelectedLecture(lecture);
+    setScreen("question-bank");
   };
   return (
     <main className="app">
@@ -144,6 +154,7 @@ function App() {
           onLecture={startLecture}
           onMixed={begin}
           onNotes={openNotes}
+          onQuestionBank={openQuestionBank}
           onWrong={() => setScreen("wrong")}
         />
       )}
@@ -173,11 +184,12 @@ function App() {
       {screen === "notes" && (
         <Notes lecture={selectedLecture} onStart={startLecture} />
       )}
+      {screen === "question-bank" && <QuestionBank lecture={selectedLecture} />}
     </main>
   );
 }
 
-function Home({ stats, onLecture, onMixed, onNotes, onWrong }) {
+function Home({ stats, onLecture, onMixed, onNotes, onQuestionBank, onWrong }) {
   const [amount, setAmount] = useState(10);
   const all = allQuestions();
   const attempts = Object.values(stats.questions).reduce(
@@ -250,6 +262,7 @@ function Home({ stats, onLecture, onMixed, onNotes, onWrong }) {
             stats={stats}
             onStart={onLecture}
             onNotes={onNotes}
+            onQuestionBank={onQuestionBank}
           />
         ))}
       </div>
@@ -279,7 +292,14 @@ function Home({ stats, onLecture, onMixed, onNotes, onWrong }) {
   );
 }
 
-function LectureCard({ lecture, index, stats, onStart, onNotes }) {
+function LectureCard({
+  lecture,
+  index,
+  stats,
+  onStart,
+  onNotes,
+  onQuestionBank,
+}) {
   const attempts = lecture.questions.reduce(
     (sum, question) => sum + (stats.questions[question.id]?.attempts || 0),
     0,
@@ -304,6 +324,9 @@ function LectureCard({ lecture, index, stats, onStart, onNotes }) {
         <button className="link" onClick={() => onNotes(lecture)}>
           Материал лекции
         </button>
+        <button className="link" onClick={() => onQuestionBank(lecture)}>
+          Все вопросы
+        </button>
         <button className="outline" onClick={() => onStart(lecture)}>
           Начать тест →
         </button>
@@ -315,10 +338,10 @@ function LectureCard({ lecture, index, stats, onStart, onNotes }) {
 function Quiz({ session, setSession, setStats, finish }) {
   const question = session.questions[session.index];
   if (!question) return null;
-  const chosen = session.selected;
+  const chosen = session.selected || [];
   const checkAnswer = () => {
-    if (!chosen || session.answered) return;
-    const isCorrect = chosen === question.correct[0];
+    if (!chosen.length || session.answered) return;
+    const isCorrect = answersMatch(chosen, question.correct);
     setSession({
       ...session,
       answered: true,
@@ -353,7 +376,7 @@ function Quiz({ session, setSession, setStats, finish }) {
       : setSession({
           ...session,
           index: session.index + 1,
-          selected: null,
+          selected: [],
           answered: false,
           hint: false,
         });
@@ -377,6 +400,11 @@ function Quiz({ session, setSession, setStats, finish }) {
           ВОПРОС {String(session.index + 1).padStart(2, "0")}
         </p>
         <h1>{question.question}</h1>
+        <p className="answer-mode">
+          {question.type === "multiple"
+            ? "Выберите все правильные варианты"
+            : "Выберите один вариант"}
+        </p>
         {!session.answered && (
           <button
             className="hint"
@@ -392,15 +420,23 @@ function Quiz({ session, setSession, setStats, finish }) {
           {question.options.map((option, optionIndex) => (
             <button
               key={option.id}
-              className={`option ${chosen === option.id ? "chosen" : ""} ${session.answered && option.id === question.correct[0] ? "correct" : ""} ${session.answered && chosen === option.id && chosen !== question.correct[0] ? "wrong" : ""}`}
+              className={`option ${chosen.includes(option.id) ? "chosen" : ""} ${session.answered && question.correct.includes(option.id) ? "correct" : ""} ${session.answered && chosen.includes(option.id) && !question.correct.includes(option.id) ? "wrong" : ""}`}
               onClick={() =>
                 !session.answered &&
-                setSession({ ...session, selected: option.id })
+                setSession({
+                  ...session,
+                  selected:
+                    question.type === "multiple"
+                      ? chosen.includes(option.id)
+                        ? chosen.filter((id) => id !== option.id)
+                        : [...chosen, option.id]
+                      : [option.id],
+                })
               }
             >
               <span>{String.fromCharCode(65 + optionIndex)}</span>
               {option.text}
-              {session.answered && option.id === question.correct[0] && (
+              {session.answered && question.correct.includes(option.id) && (
                 <b>✓</b>
               )}
             </button>
@@ -408,17 +444,17 @@ function Quiz({ session, setSession, setStats, finish }) {
         </div>
         {session.answered && (
           <div
-            className={`explanation ${chosen === question.correct[0] ? "good" : "bad"}`}
+            className={`explanation ${answersMatch(chosen, question.correct) ? "good" : "bad"}`}
           >
             <strong>
-              {chosen === question.correct[0] ? "Верно!" : "Не совсем"}
+              {answersMatch(chosen, question.correct) ? "Верно!" : "Не совсем"}
             </strong>
             <p>{question.explanation}</p>
           </div>
         )}
         <button
           className={`${session.answered ? "primary" : "secondary"} wide`}
-          disabled={!chosen}
+          disabled={!chosen.length}
           onClick={session.answered ? nextQuestion : checkAnswer}
         >
           {session.answered
@@ -526,6 +562,60 @@ function Notes({ lecture, onStart }) {
             </section>
           );
         })}
+      </div>
+    </section>
+  );
+}
+
+function QuestionBank({ lecture }) {
+  return (
+    <section className="content-page question-bank-page">
+      <div className="notes-head">
+        <div>
+          <p className="eyebrow">БАНК ВОПРОСОВ</p>
+          <h1>{lecture.title}</h1>
+          <p className="lead">
+            Все вопросы лекции с правильными ответами, подсказками и
+            пояснениями.
+          </p>
+        </div>
+        <span className="pill">{lecture.questions.length} вопросов</span>
+      </div>
+      <div className="question-bank-list">
+        {lecture.questions.map((question, index) => (
+          <article className="bank-question" key={question.id}>
+            <div className="bank-question-meta">
+              <span className="number">
+                Вопрос {String(index + 1).padStart(2, "0")}
+              </span>
+              <span className={`difficulty difficulty-${question.difficulty}`}>
+                {question.difficulty}
+              </span>
+              <span className="pill">{question.topic}</span>
+            </div>
+            <h2>{question.question}</h2>
+            <div className="bank-options">
+              {question.options.map((option, optionIndex) => (
+                <div
+                  className={`bank-option ${question.correct.includes(option.id) ? "bank-option-correct" : ""}`}
+                  key={option.id}
+                >
+                  <span>{String.fromCharCode(65 + optionIndex)}</span>
+                  {option.text}
+                  {question.correct.includes(option.id) && (
+                    <b>✓ Правильный ответ</b>
+                  )}
+                </div>
+              ))}
+            </div>
+            <div className="bank-explanation">
+              <strong>💡 Подсказка</strong>
+              <p>{question.hint}</p>
+              <strong>Пояснение</strong>
+              <p>{question.explanation}</p>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );
